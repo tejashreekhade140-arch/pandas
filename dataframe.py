@@ -22,3 +22,10 @@ print(df["Student Name"])
 
 #2. Select Multiple Columns
 print(df[["Student Name","Python"]])
+
+#Select row 
+print(df.loc[3]) # print marks of 1 student all subject
+print(df.loc[1:3]) # it will print 1 to 3 index students marks
+
+#Selecting a perticular Value
+print(df.loc[0,"Python"]) #loc-Extract the data from row(0) and column(Python)

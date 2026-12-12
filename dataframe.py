@@ -29,3 +29,9 @@ print(df.loc[1:3]) # it will print 1 to 3 index students marks
 
 #Selecting a perticular Value
 print(df.loc[0,"Python"]) #loc-Extract the data from row(0) and column(Python)
+
+#Adding one more column to data frame
+df["Total"]=df["Python"]+df["DSA"]+df["ADBMS"]+df["NT"]
+print(df)
+
+

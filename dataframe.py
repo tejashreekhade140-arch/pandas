@@ -34,4 +34,7 @@ print(df.loc[0,"Python"]) #loc-Extract the data from row(0) and column(Python)
 df["Total"]=df["Python"]+df["DSA"]+df["ADBMS"]+df["NT"]
 print(df)
 
+df["average"]=df[["Python","DSA","ADBMS","NT"]].mean(axis=1)
+print(df)
+
 

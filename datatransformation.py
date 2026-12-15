@@ -47,3 +47,29 @@ print(df[[
     "Discount_Rate",
     "Final_Price"
 ]])
+
+#Calculate the revenue category wise
+category_sales=df.groupby("Category")["Revenue"].sum()
+print(category_sales)
+
+#Calculate total  quantity sold category
+category_qty=df.groupby("Category")["Quantity"].sum()
+print(category_qty)
+
+#Calculate multiple aggregate values
+category_report=df.groupby("Category").agg(
+    Total_ord=("OrderID","count"),
+    Total_qty=("Quantity","sum"),
+    Total_rev=("Revenue","sum"),
+    Avg_order_revenue=("Revenue","mean"),
+    Avg_Unit_Price=("Price","mean")
+)
+print(category_report.round(2))
+
+#Overall Sales Summary
+print("Total Revenue:",df["Revenue"].sum())
+print("Total Quantity Sold:",df["Quantity"].sum())
+print("Average revenue per order:",df["Revenue"].mean())
+print("Highest order revenue:",df["Revenue"].max())
+print("Lowest order revenue:",df["Revenue"].min())
+print("Total orders :",df["OrderID"].count())

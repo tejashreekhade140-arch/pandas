@@ -52,3 +52,37 @@ plt.ylabel("Average marks")
 plt.ylim(0, 100)
 plt.grid(False)
 plt.show()
+
+#Multiple Lines Graph
+plt.plot(subject,marks[0],marker="o",label="Charu")
+plt.plot(subject,marks[1],marker="s",label="Bharat")
+plt.plot(subject,marks[2],marker="^",label="Swara")
+plt.plot(subject,marks[3],marker="d",label="Ashish")
+plt.plot(subject,marks[1],marker="*",label="Rohan")
+
+plt.title("Subject wise average Student performance")
+plt.xlabel("Subjects")
+plt.ylabel("marks")
+
+plt.legend()
+plt.grid(True)
+
+plt.ylim(0, 100)
+plt.show()
+
+#Scatter Plot-Student performance
+plt.scatter(
+    sub_avg,
+    sub_avg[:4],
+    color="orange",
+    s=100
+)
+
+plt.title("Scatter Plot demostration")
+plt.xlabel("Subject average")
+plt.ylabel("Student average")
+
+
+plt.grid(True)
+plt.show()
+

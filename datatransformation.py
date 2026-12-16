@@ -1,5 +1,6 @@
 #Data Transformation
 import pandas as pd
+import matplotlib.pyplot as plt
 df=pd.read_csv("sales.csv")
 print(df)
 
@@ -73,3 +74,51 @@ print("Average revenue per order:",df["Revenue"].mean())
 print("Highest order revenue:",df["Revenue"].max())
 print("Lowest order revenue:",df["Revenue"].min())
 print("Total orders :",df["OrderID"].count())
+
+# Data Visualization using Pandas 
+#Bar chart-Product revenue
+df.groupby("Product")["Revenue"].sum().plot(
+    kind="bar",
+    title="Product Wise Revenue"
+)
+plt.show()
+
+cat_summary=df.groupby("Category").agg(
+    Total_orders=("OrderID","count"),
+    Total_Quantity=("Quantity","sum"),
+    Total_revenue=("Revenue","sum"),
+    Average_Revenue=("Revenue","mean"),
+    Average_Price=("Price","mean")
+)
+print(cat_summary)
+
+#Compare Category wise quantity and revenue
+cat_summary[["Total_Quantity","Total_revenue"]].plot(
+    kind="bar",
+    subplots=True,
+    layout=(1,2),
+    figsize=(12,5),
+    legend=False
+
+)
+plt.tight_layout()
+plt.show()
+
+#Top five products by revenue
+product_revenue=(
+    df.groupby("Product")["Revenue"]
+    .sum()
+    .sort_values(ascending=False)
+    .head(5)
+)
+print(product_revenue)
+product_revenue.plot(
+    kind="barh",
+    color="teal",
+    edgecolor="black"
+)
+plt.title("Top 5 products by revenue")
+plt.xlabel("Revenue")
+plt.ylabel("Product")
+plt.tight_layout()
+plt.show()
